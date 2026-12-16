@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VerdantTrust™ Consent Management Platform</title>
+  <title>VerdantTrust™ Enterprise Consent Suite</title>
   <style>
     :root {
       --bg-page: #f3f7f5;
@@ -45,7 +45,7 @@
     #overlay {
       position: fixed;
       inset: 0;
-      background: rgba(215, 232, 224, 0.72);
+      background: rgba(215, 232, 224, 0.75);
       backdrop-filter: blur(7px);
       display: flex;
       align-items: center;
@@ -57,7 +57,7 @@
     #cookie-modal {
       background: var(--mint-surface);
       width: 100%;
-      max-width: 660px;
+      max-width: 680px;
       max-height: 92vh;
       border-radius: 18px;
       box-shadow: var(--shadow);
@@ -68,7 +68,6 @@
       position: relative;
       transition: transform 0.15s ease;
     }
-
     .modal-header {
       background: var(--mint-soft);
       border-bottom: 1px solid var(--mint-border);
@@ -80,10 +79,10 @@
 
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 28px; height: 28px; border-radius: 8px;
+      width: 30px; height: 30px; border-radius: 8px;
       background: var(--mint-accent); color: white;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 14px;
+      font-weight: 800; font-size: 15px;
     }
     .modal-header h2 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
     .sub-brand { font-size: 0.72rem; color: var(--text-muted); display: block; }
@@ -154,7 +153,6 @@
     }
     .btn-action:hover:not(:disabled) { background: var(--mint-badge); }
     .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
-
     .vendor-list {
       max-height: 230px;
       overflow-y: auto;
@@ -187,6 +185,20 @@
       background: var(--mint-accent);
       transition: width 0.15s;
     }
+    .privacy-scroll {
+      max-height: 220px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--mint-border);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      text-align: justify;
+      margin: 12px 0;
+    }
+    .privacy-scroll h4 { color: var(--text-main); margin: 14px 0 4px; font-size: 0.88rem; }
     .shake { animation: shake 0.35s; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -210,7 +222,7 @@
       animation: fadeIn 0.25s;
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    input[type="text"], input[type="number"], select {
+    input[type="text"], input[type="number"] {
       border: 1px solid var(--mint-border);
       border-radius: 8px;
       padding: 10px;
@@ -221,19 +233,18 @@
     input:focus { border-color: var(--mint-accent); }
   </style>
 </head>
-
 <body>
 
   <div class="fake-site" id="article-content">
     <div class="fake-header">
       <span class="badge">VERIFIED PRIVACY CHAMPION</span>
-      <h1>Der Artikel, für den du gerade deine Lebenszeit geopfert hast</h1>
-      <p style="color:var(--text-muted); font-size:0.9rem;">VerdantTrust™ Zertifikat #994-DE • Tracking-Status: 0,00% aktiv</p>
+      <h1>Exklusiv-Enthüllung: Warum dein Toaster heimlich Kryptowährungen schürft</h1>
+      <p style="color:var(--text-muted); font-size:0.9rem;">VerdantTrust™ Zertifikat #994-DE • Tracking-Status: 0,00% aktiv (Unsere Werbepartner weinen)</p>
     </div>
-    <p><strong>Herzlichen Glückwunsch!</strong> Du hast offiziell mehr Ausdauer bewiesen als 99,8 % der Internetnutzer. Kein einziger Werbepartner hat deine Daten erhalten.</p>
-    <p>Dein persönlicher Gedulds-Hash: <code id="win-code" style="background:var(--mint-badge); padding:4px 8px; border-radius:6px; font-weight:bold;"></code></p>
-    <p>Überlebte Zeit: <strong id="final-time"></strong></p>
-    <button class="btn btn-accept-all" onclick="location.reload()">Neuen Durchlauf starten</button>
+    <p><strong>Unglaublich, aber wahr:</strong> Du hast das Banner tatsächlich besiegt! Keine einzige unserer 1.840 Datenkraken weiß jetzt, was du gestern Abend gegessen hast oder warum du um 3 Uhr nachts nach „Können Tauben blinzeln“ gegoogelt hast.</p>
+    <p>Dein offizielles Beweisstück für den Stammtisch: <code id="win-code" style="background:var(--mint-badge); padding:4px 8px; border-radius:6px; font-weight:bold;"></code></p>
+    <p>Verbrannte Lebenszeit: <strong id="final-time"></strong></p>
+    <button class="btn btn-accept-all" onclick="location.reload()">Masochismus-Modus: Neue Runde starten</button>
   </div>
 
   <div id="overlay">
@@ -242,8 +253,8 @@
         <div class="brand-wrap">
           <div class="brand-logo">V</div>
           <div>
-            <h2>Ihre Privatsphäre ist uns wichtig</h2>
-            <span class="sub-brand">Zertifiziert nach VerdantTrust™ Green-GDPR Standard</span>
+            <h2>Ihre Privatsphäre liegt uns am Herzen*</h2>
+            <span class="sub-brand">VerdantTrust™ Eco-Data-Harvesting Suite v4.9</span>
           </div>
         </div>
         <div class="timer-pill">⏱ <span id="timer">00:00</span> • <span id="step-indicator">Start</span></div>
@@ -257,7 +268,7 @@
     const state = {
       startTime: Date.now(),
       elapsedSeconds: 0,
-      minRequiredSeconds: 390, // 6 Minuten 30 Sekunden Mindestspielzeit
+      minRequiredSeconds: 390,
       currentStageIndex: 0,
       playlist: [],
       attemptsFailed: 0
@@ -288,7 +299,7 @@
       modalBox.classList.remove('shake');
       void modalBox.offsetWidth;
       modalBox.classList.add('shake');
-      showToast(`🌿 FALLE: ${reason} Zurück auf Anfang!`);
+      showToast(`🌿 ERWISCHT: ${reason} Zurück auf Anfang!`);
       state.currentStageIndex = 0;
       renderCurrentStage();
     }
@@ -296,28 +307,27 @@
     function nextStage() {
       state.currentStageIndex++;
       if (state.currentStageIndex >= state.playlist.length) {
-        renderFinalGate();
+        renderPrivacyPolicyFinale();
       } else {
         renderCurrentStage();
       }
     }
-
     const CHALLENGES = [
-      // 1. Der teleportierende Ablehnen-Button
+      // 1. Der panisch flüchtende Ablehnen-Button
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           modalBody.innerHTML = `
-            <h3>Bestätigung Ihrer Präferenz-Abweichung</h3>
-            <p>Unsere 1.840 nachhaltigen Werbepartner finanzieren kostenlose Inhalte. Bitte bestätigen Sie durch <strong>12-maliges Klicken</strong>, dass Sie uns schaden möchten.</p>
+            <h3>Möchten Sie wirklich auf personalisierte Rheumasalben-Werbung verzichten?</h3>
+            <p>Unsere 1.840 Partner haben Gefühle! Wenn Sie ablehnen, wird im Serverraum ein süßes Kätzchen traurig. Bestätigen Sie Ihre Herzlosigkeit mit <strong>12 Klicks</strong>:</p>
             <div id="arena" style="position:relative; height:180px; border:1px dashed var(--mint-border); background:#ffffff; border-radius:10px; margin-top:12px; overflow:hidden;">
               <button id="runaway-btn" class="btn btn-action" style="position:absolute; top:70px; left:20px; font-size:0.78rem; padding:8px 12px;">
-                Ablehnen (<span id="clicks-left">12</span>)
+                Herzlos ablehnen (<span id="clicks-left">12</span>)
               </button>
             </div>
           `;
           modalFooter.innerHTML = `
-            <button class="btn btn-accept-all" onclick="failAttempt('Grüner Button geklickt!')">Alle akzeptieren & fortfahren</button>
+            <button class="btn btn-accept-all" onclick="failAttempt('Auf den großen grünen Knopf gedrückt!')">❤️ Kätzchen retten (Alles akzeptieren)</button>
           `;
 
           let clicks = 12;
@@ -336,36 +346,75 @@
           btn.addEventListener('click', () => {
             clicks--;
             document.getElementById('clicks-left').textContent = clicks;
-            if (clicks <= 0) {
-              nextStage();
-            } else {
-              moveBtn();
-            }
+            if (clicks <= 0) nextStage();
+            else moveBtn();
           });
         }
       },
 
-      // 2. 40 "Berechtigte Interessen" mit Rückfall-Automatik
+      // 2. 40 skurrile Werbefirmen mit "Berechtigtem Interesse"
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
-          const partners = Array.from({ length: 40 }, (_, i) => `GreenAd Partner #${i + 101} (Bio-Tracking SE)`);
-          let listHtml = partners.map((p, i) => `
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
+          const weirdCompanies = [
+            ["Kühlschrank-Spionage UG", "Zählt nachts Ihre Käsescheiben"],
+            ["Telepathie-Inkasso GmbH", "Liest zukünftige Fehlkäufe aus Ihrer Stirn"],
+            ["Sockenverlust-Syndikat AG", "Trackt linke Einzelsocken in Echtzeit"],
+            ["Mauszeiger-Psychologen e.V.", "Analysiert Ihre innere Unruhe beim Scrollen"],
+            ["Aluhut-Telemetrie International", "Sendet Ihre Gedanken an drei Satelliten"],
+            ["Gulasch-Analytics SE", "Berechnet Ihren aktuellen Hunger-Index"],
+            ["Nachbars-WLAN-Schnüffler Ltd.", "Verkauft Ihre Passwörter an Brieftauben"],
+            ["Kaffeemaschinen-Flüsterer GmbH", "Weiß vor Ihnen, wann Sie müde sind"],
+            ["Schlafphasen-Auktionator AG", "Versteigert Ihre Schnarchgeräusche an Werbekunden"],
+            ["Bürostuhl-Gewichtssensor Corp.", "Meldet Ihre Feiertagskalorien an Fitness-Apps"],
+            ["Zahnseide-Polizei Holding", "Teilt Ihrem Zahnarzt mit, wie oft Sie lügen"],
+            ["Katzenfutter-Kartell UG", "Manipuliert Ihren Warenkorb durch Miauen"],
+            ["Tippfehler-Detektei GmbH", "Sammelt Ihre peinlichsten Autokorrektur-Momente"],
+            ["Kellerassel-Marketing KG", "Spezialisiert auf feuchte Keller-Werbung"],
+            ["Schuhgrößen-Orakel Ltd.", "Schätzt Ihren Kontostand anhand Ihrer Socken"],
+            ["Mikrowellen-Lauschangriff SE", "Hört mit, wenn Ihr Essen explodiert"],
+            ["Unangenehme-Stille-Media", "Spielt Werbung genau dann ab, wenn Ihr Chef vorbeiläuft"],
+            ["Staubsaugerroboter-Spion AG", "Kartografiert Ihre Wohnung für Möbelhäuser"],
+            ["Duschgesang-Archiv e.V.", "Verkauft Ihre schiefsten Töne als Klingeltöne"],
+            ["Pfandflaschen-Radar GmbH", "Weiß, wie viele Flaschen unter Ihrem Bett liegen"],
+            ["Schluckauf-Prognose Inc.", "Schaltet Hustenbonbon-Ads in 0,2 Millisekunden"],
+            ["Sitzhaltungs-Shaming UG", "Schickt Ihnen Werbung für Orthopäden"],
+            ["Browser-Tab-Messie-Hilfe", "Zählt Ihre 148 offenen Tabs und urteilt still"],
+            ["Keks-Krümel-Forensik AG", "Analysiert Ihre Tastatur-Hygiene"],
+            ["Montagmorgen-Depressionen Ltd.", "Verkauft Ihnen überteuerte Motivationskalender"],
+            ["Gartenzwerg-Überwachung SE", "Prüft Ihre Vorgarten-Konformität"],
+            ["Tupperdosen-Deckel-Mafia", "Versteckt Deckel und bewirbt neue Sets"],
+            ["Kino-Spoiler-Netzwerk GmbH", "Blendet Film-Enden ein, wenn Sie ablehnen"],
+            ["Heizungs-Thermostat-Hacker", "Dreht die Heizung runter, bis Sie zustimmen"],
+            ["Fernbedienungs-Bermuda UG", "Trackt Gegenstände in Sofaritzen"],
+            ["Zwiebelschneide-Tränen-AI", "Erkennt emotionale Schwäche über die Webcam"],
+            ["Fahrstuhl-Musik-Syndikat", "Beschallt Ihr Unterbewusstsein mit Jingles"],
+            ["Wetterfühligkeits-Broker", "Verkauft Ihre Gelenkschmerzen an Schirmhersteller"],
+            ["Nachtschattengewächs-Media", "Weiß, dass Sie um 2 Uhr noch wach sind"],
+            ["Parklücken-Illusionisten AG", "Zeigt Ihnen volle Parkplätze als frei an"],
+            ["Kaugummi-Sohlen-Tracker", "Verfolgt jeden Ihrer Schritte auf Asphalt"],
+            ["Einkaufswagen-Klemm-GmbH", "Blockiert Räder bei Datenschutz-Verweigerern"],
+            ["Regenschirm-Vergesser-Club", "Schickt Regen-Ads nur an sonnigen Tagen"],
+            ["Blumenkohl-Ohr-Analytics", "Zielgruppen-Marketing für Ringer und Gemüsefans"],
+            ["Schattenprofil-Manufaktur", "Kennt Sie besser als Ihre eigene Mutter"]
+          ];
+
+          let listHtml = weirdCompanies.map(([name, desc], i) => `
             <div class="vendor-item">
-              <span><strong>${p}</strong><br><small style="color:var(--text-muted)">Zweck: Berechtigtes Interesse an Ihrem Kontostand & Browserverlauf</small></span>
+              <span><strong>${name}</strong><br><small style="color:var(--text-muted)">Berechtigtes Interesse: ${desc}</small></span>
               <input type="checkbox" class="vendor-cb" checked data-idx="${i}" style="transform:scale(1.25); accent-color:var(--mint-accent); cursor:pointer;">
             </div>
           `).join('');
 
           modalBody.innerHTML = `
-            <h3>Berechtigtes Interesse (DSGVO Art. 6 Abs. 1 lit. f)</h3>
-            <p>Widersprechen Sie jedem der 40 Partner einzeln. Hinweis: Unser System synchronisiert sich alle paar Sekunden neu.</p>
+            <h3>Berechtigtes Interesse (40 hochseriöse Partner)</h3>
+            <p>Nach DSGVO Art. 6 Abs. 1 lit. f haben diese Firmen ein <em>berechtigtes Interesse</em> an Ihrer Seele. Bitte einzeln abwählen (Achtung: Manche wehren sich!):</p>
             <div class="vendor-list">${listHtml}</div>
           `;
 
           modalFooter.innerHTML = `
             <button class="btn btn-sub" id="save-vendors">Auswahl speichern (0/40 deaktiviert)</button>
-            <button class="btn btn-accept-all" onclick="failAttempt('Alle 40 Partner zugelassen!')">Alle akzeptieren</button>
+            <button class="btn btn-accept-all" onclick="failAttempt('Alle 40 Datenkraken eingeladen!')">Alle zulassen</button>
           `;
 
           const cbs = document.querySelectorAll('.vendor-cb');
@@ -378,7 +427,7 @@
                 if (unchecked.length > 0) {
                   const victim = unchecked[Math.floor(Math.random() * unchecked.length)];
                   victim.checked = true;
-                  showToast("Synchronisation: Ein Partner hat sein Interesse reaktiviert!");
+                  showToast("Plopp! Ein Partner hat sein Interesse heimlich erneuert!");
                 }
               }
               const cnt = Array.from(cbs).filter(c => !c.checked).length;
@@ -388,43 +437,36 @@
 
           saveBtn.addEventListener('click', () => {
             const left = Array.from(cbs).filter(c => c.checked).length;
-            if (left > 0) {
-              showToast(`Noch ${left} Partner aktiv! Alle abwählen!`);
-            } else {
-              nextStage();
-            }
+            if (left > 0) showToast(`Es schnüffeln noch ${left} Partner mit! Alle abwählen!`);
+            else nextStage();
           });
         }
       },
-
       // 3. Extrem langes moralisches Abtippen ohne Copy-Paste
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
-          const target = "Hiermit erkläre ich ausdrücklich, dass mir die finanzielle Notlage von Werbenetzwerken vollkommen gleichgültig ist und ich auf personalisierte Topfblumen-Werbung verzichte.";
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
+          const target = "Ich gestehe hiermit öffentlich, dass ich ein herzloser Daten-Geizhals bin und dem armen Werbe-Algorithmus heute Abend sein trockenes Brot nicht gönne.";
           modalBody.innerHTML = `
-            <h3>Ökologischer & Moralischer Hinweis</h3>
-            <p>Jede Cookie-Ablehnung verbraucht wertvolle Server-Energie. Bitte tippen Sie den folgenden Satz <strong>zeichengetreu</strong> ab, um fortzufahren:</p>
+            <h3>🥺 Emotionales Selbstbekenntnis</h3>
+            <p>Unser Redaktions-Hamster <strong>Günther</strong> lebt ausschließlich von personalisierten Werbeklicks. Tippen Sie diesen Satz <strong>zeichengetreu</strong> ab, wenn Sie Günther hungern lassen wollen:</p>
             <div style="background:var(--mint-badge); padding:12px; border-radius:8px; font-family:monospace; font-size:0.84rem; margin:10px 0; border:1px solid var(--mint-border);">
               ${target}
             </div>
-            <input type="text" id="gaslight-input" placeholder="Satz hier manuell abtippen..." style="width:100%;">
+            <input type="text" id="gaslight-input" placeholder="Schande hier manuell eintippen (kein Copy-Paste)..." style="width:100%;">
           `;
           modalFooter.innerHTML = `
-            <button class="btn btn-sub" id="confirm-shame">Erklärung absenden</button>
-            <button class="btn btn-accept-all" onclick="failAttempt('Nachhaltig zugestimmt!')">🌱 Umwelt schützen (Alles akzeptieren)</button>
+            <button class="btn btn-sub" id="confirm-shame">Bekenntnis absenden</button>
+            <button class="btn btn-accept-all" onclick="failAttempt('Günther dankt für deine gesamten Browserdaten!')">🐹 Günther füttern (Alles akzeptieren)</button>
           `;
 
           const inp = document.getElementById('gaslight-input');
-          inp.addEventListener('paste', e => { e.preventDefault(); showToast("Einfügen ist aus Sicherheitsgründen blockiert!"); });
+          inp.addEventListener('paste', e => { e.preventDefault(); showToast("Copy-Paste ist deaktiviert! Tippe deine Schande selbst!"); });
           inp.addEventListener('drop', e => e.preventDefault());
 
           document.getElementById('confirm-shame').addEventListener('click', () => {
-            if (inp.value.trim() === target) {
-              nextStage();
-            } else {
-              showToast("Abweichung erkannt! Achte exakt auf Kommas, Großbuchstaben und Punkt.");
-            }
+            if (inp.value.trim() === target) nextStage();
+            else showToast("Tippfehler! Günther schaut dich enttäuscht an.");
           });
         }
       },
@@ -432,14 +474,14 @@
       // 4. Der ultra-zähe Opt-Out-Ladebalken
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           modalBody.innerHTML = `
-            <h3>Manuelle Opt-Out-Übertragung</h3>
-            <p>Halten Sie die Taste gedrückt, um Ihren Widerspruch an 2.400 Knotenpunkte zu senden. Wenn Sie loslassen, bricht die Leitung sofort zusammen.</p>
+            <h3>📠 Manuelle Fax-Übertragung Ihres Widerspruchs</h3>
+            <p>Unsere Server laufen heute mit Hamsterrad-Strom. Halten Sie den Button gedrückt, um die Leitung offen zu halten. Wenn Sie loslassen, frisst der Aktenvernichter Ihr Formular!</p>
             <div class="progress-bar-wrap"><div class="progress-bar-fill" id="hold-bar"></div></div>
             <p id="hold-status" style="font-size:0.85rem; color:var(--text-muted); text-align:center;">Fortschritt: 0%</p>
             <div style="text-align:center; margin-top:16px;">
-              <button class="btn btn-action" id="hold-btn" style="padding:16px 32px;">Gedrückt halten</button>
+              <button class="btn btn-action" id="hold-btn" style="padding:16px 32px;">📠 Leitung gedrückt halten</button>
             </div>
           `;
           modalFooter.innerHTML = `
@@ -459,14 +501,11 @@
 
           const interval = setInterval(() => {
             if (!document.getElementById('hold-bar')) { clearInterval(interval); return; }
-            if (holding) {
-              progress += progress > 65 ? 0.35 : 0.7;
-            } else if (progress > 0) {
-              progress -= 2.5;
-            }
+            if (holding) progress += progress > 65 ? 0.35 : 0.7;
+            else if (progress > 0) progress -= 2.5;
             progress = Math.max(0, Math.min(100, progress));
             bar.style.width = progress + '%';
-            status.textContent = `Fortschritt: ${Math.floor(progress)}% ${progress > 80 ? '(Server drosseln Bandbreite...)' : ''}`;
+            status.textContent = `Fortschritt: ${Math.floor(progress)}% ${progress > 80 ? '(Papierstau im Datenschutz-Fax...)' : ''}`;
             if (progress >= 100) {
               clearInterval(interval);
               nextStage();
@@ -474,14 +513,13 @@
           }, 100);
         }
       },
-
       // 5. Vierfache Juristen-Verneinung
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           modalBody.innerHTML = `
-            <h3>Rechtsverbindliche Präzisierung</h3>
-            <p>Welche Aussage entspricht Ihrem Willen, <strong>keine</strong> Tracking-Cookies zuzulassen?</p>
+            <h3>Rechtsverbindlicher Gehirnknoten</h3>
+            <p>Unsere Anwälte haben diesen Satz extra für Sie formuliert. Welche Option bedeutet, dass Sie <strong>KEINE</strong> Tracking-Cookies wollen?</p>
             <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
               <label style="border:1px solid var(--mint-border); background:#fff; padding:10px; border-radius:8px; cursor:pointer;">
                 <input type="radio" name="logic" value="t1"> Ich widerspreche nicht dem Nicht-Verzicht auf die Ablehnung von Werbe-Profilen.
@@ -498,15 +536,15 @@
             </div>
           `;
           modalFooter.innerHTML = `
-            <button class="btn btn-action" id="check-logic">Erklärung prüfen</button>
-            <button class="btn btn-accept-all" onclick="failAttempt('Juristisch einwandfrei zugestimmt!')">Alles akzeptieren</button>
+            <button class="btn btn-action" id="check-logic">Juristisch prüfen</button>
+            <button class="btn btn-accept-all" onclick="failAttempt('Juristisch einwandfrei ausgetrickst!')">Hirn ausschalten & akzeptieren</button>
           `;
 
           document.getElementById('check-logic').addEventListener('click', () => {
             const sel = document.querySelector('input[name="logic"]:checked');
             if (!sel) { showToast("Bitte wähle eine Option!"); return; }
             if (sel.value === 'win') nextStage();
-            else failAttempt("Logikfehler! Du hast der Datenverarbeitung zugestimmt!");
+            else failAttempt("Logikfehler! Du hast gerade dein Erstgeborenes und deine Cookies abgetreten!");
           });
         }
       },
@@ -514,25 +552,25 @@
       // 6. Das 12er Cookie-Captcha
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           const items = [
-            { label: "Session-ID", essential: true },
+            { label: "Session-ID (Login)", essential: true },
             { label: "Schlafphasen-Tracker", essential: false },
-            { label: "CSRF-Token", essential: true },
+            { label: "CSRF-Sicherheitstoken", essential: true },
             { label: "Kontostand-Schätzer", essential: false },
             { label: "Warenkorb-Cache", essential: true },
-            { label: "Mikrofon-Telemetrie", essential: false },
-            { label: "Sprach-Cookie (DE)", essential: true },
-            { label: "Tipp-Rhythmus-ID", essential: false },
-            { label: "Kühlschrank-Sync", essential: false },
-            { label: "Mausbewegungs-Heatmap", essential: false },
-            { label: "Beziehungs-Status-AI", essential: false },
-            { label: "Schuhgrößen-Pixel", essential: false }
+            { label: "Mikrofon-Lauschangriff", essential: false },
+            { label: "Spracheinstellung (DE)", essential: true },
+            { label: "Tipp-Rhythmus-Biometrie", essential: false },
+            { label: "Kühlschrank-Inventar-Sync", essential: false },
+            { label: "Mausbewegungs-Psychogramm", essential: false },
+            { label: "Beziehungs-Krisen-AI", essential: false },
+            { label: "Schuhgrößen-Vorhersage", essential: false }
           ].sort(() => Math.random() - 0.5);
 
           modalBody.innerHTML = `
             <h3>Bot-Schutz: Technische Notwendigkeit</h3>
-            <p>Markieren Sie <strong>ausschließlich die 4 technisch essenziellen Cookies</strong>.</p>
+            <p>Markieren Sie <strong>ausschließlich die 4 wirklich technisch essenziellen Cookies</strong> (Nein, der Mikrofon-Lauschangriff ist nicht essenziell).</p>
             <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:12px;">
               ${items.map(it => `<div class="captcha-tile" data-ess="${it.essential}" style="border:1px solid var(--mint-border); border-radius:8px; padding:10px 6px; text-align:center; font-size:0.78rem; cursor:pointer; background:#ffffff;">${it.label}</div>`).join('')}
             </div>
@@ -550,28 +588,27 @@
           document.getElementById('verify-captcha').addEventListener('click', () => {
             const tiles = Array.from(document.querySelectorAll('.captcha-tile'));
             if (tiles.every(t => (t.dataset.ess === 'true') === t.classList.contains('selected'))) nextStage();
-            else failAttempt("Falsches Captcha! Werbe-Cookie aktiviert.");
+            else failAttempt("Falsches Captcha! Spionage-Cookie aktiviert.");
           });
         }
       },
-
-      // 7. Der winzige Link in der endlosen AGB-Wand
+      // 7. Der winzige Link in der endlosen Bleiwüste
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
-          let filler1 = "Gemäß Verordnung (EU) 2016/679 verarbeitet VerdantTrust™ personenbezogene Metadaten zum Zweck der nachhaltigen Monetarisierung. ".repeat(28);
-          let filler2 = "Eine Weitergabe an angeschlossene Drittstaaten-Partner erfolgt automatisiert nach Ablauf der Bedenkzeit. ".repeat(28);
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
+          let filler1 = "Gemäß Intergalaktischer Werbeverordnung § 99 Abs. 4b tritt der Nutzer sämtliche Rechte an seinen Browsertabs, Lesezeichen und geheimen Nacht-Recherchen an unser Konsortium ab. ".repeat(24);
+          let filler2 = "Eine Rückabwicklung ist nur bei Vollmond durch dreimaliges Klatschen vor der Webcam möglich. ".repeat(24);
 
           modalBody.innerHTML = `
-            <h3>Datenschutzrichtlinie (Ausführliche Fassung)</h3>
-            <p>Bitte lesen Sie die Bedingungen sorgfältig durch. Der Link zum individuellen Opt-Out ist im Text integriert.</p>
+            <h3>Kleingedrucktes (Beipackzettel Teil 1 von 19)</h3>
+            <p>Suchen Sie den versteckten Widerspruchs-Link im folgenden hochspannenden Juristentext:</p>
             <div style="max-height:210px; overflow-y:auto; font-size:0.74rem; color:var(--text-muted); border:1px solid var(--mint-border); background:#fff; padding:14px; border-radius:8px; text-align:justify;">
               ${filler1}
-              <span id="secret-optout" style="color:var(--text-muted); cursor:pointer;">[Widerspruch einlegen]</span>
+              <span id="secret-optout" style="color:var(--text-muted); cursor:pointer;">[Hier klicken um Datensammlung abzulehnen]</span>
               ${filler2}
             </div>
           `;
-          modalFooter.innerHTML = `<button class="btn btn-accept-all" onclick="failAttempt('AGB akzeptiert!')">Gelesen & Akzeptieren</button>`;
+          modalFooter.innerHTML = `<button class="btn btn-accept-all" onclick="failAttempt('Blind akzeptiert!')">Gelesen & Akzeptieren</button>`;
 
           document.getElementById('secret-optout').addEventListener('click', () => nextStage());
         }
@@ -580,14 +617,14 @@
       // 8. 55 flüchtende Cookies wegschreddern
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           let remaining = 55;
           modalBody.innerHTML = `
-            <h3>Aktive Cookie-Injektion abwehren</h3>
-            <p>Klicken Sie alle <strong><span id="cookie-count">${remaining}</span> Tracking-Cookies</strong> weg, bevor sie gespeichert werden!</p>
+            <h3>🍪 Cookie-Invasion!</h3>
+            <p>55 freche Tracking-Cookies versuchen sich in deinem Browser einzunisten! Zerquetsche alle <strong><span id="cookie-count">${remaining}</span> Stück</strong>!</p>
             <div id="cookie-box" style="position:relative; height:210px; background:var(--mint-badge); border:1px solid var(--mint-border); border-radius:10px; overflow:hidden; margin-top:10px;"></div>
           `;
-          modalFooter.innerHTML = `<button class="btn btn-accept-all" onclick="failAttempt('Alle Cookies gespeichert!')">Cookies zulassen</button>`;
+          modalFooter.innerHTML = `<button class="btn btn-accept-all" onclick="failAttempt('Alle 55 Cookies eingeladen!')">Cookies reinlassen</button>`;
 
           const box = document.getElementById('cookie-box');
           function spawnCookie() {
@@ -612,18 +649,17 @@
           for (let i = 0; i < 6; i++) spawnCookie();
         }
       },
-
       // 9. Die 45-Sekunden-Datenschutz-Warteschleife
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           let waitSec = 45;
           modalBody.innerHTML = `
-            <h3>Datenschutzbeauftragter wird verbunden...</h3>
-            <p>Ihr manueller Ablehnungswunsch wird von einem zertifizierten Mitarbeiter geprüft. Bitte schließen Sie dieses Fenster nicht.</p>
+            <h3>📞 Datenschutz-Hotline (Bitte warten...)</h3>
+            <p>Unser einziger Mitarbeiter für Ablehnungen (Herr Müller) trinkt gerade noch seinen Kaffee aus. Bitte bleiben Sie in der Leitung:</p>
             <div style="text-align:center; padding:24px; background:#ffffff; border:1px solid var(--mint-border); border-radius:10px; margin-top:14px;">
               <div style="font-size:2rem; font-weight:700; color:var(--mint-accent);" id="queue-timer">${waitSec}s</div>
-              <p style="color:var(--text-muted); margin:6px 0 0; font-size:0.85rem;" id="queue-pos">Warteposition: 5 (Geschätzte Wartezeit: hoch)</p>
+              <p style="color:var(--text-muted); margin:6px 0 0; font-size:0.85rem;" id="queue-pos">Ihre Position in der Warteschlange: 5</p>
             </div>
           `;
           modalFooter.innerHTML = `<button class="btn btn-accept-all" onclick="failAttempt('Warteschleife durch Zustimmung verlassen!')">Sofort akzeptieren</button>`;
@@ -632,7 +668,7 @@
             if (!document.getElementById('queue-timer')) { clearInterval(qInt); return; }
             waitSec--;
             document.getElementById('queue-timer').textContent = waitSec + 's';
-            document.getElementById('queue-pos').textContent = `Warteposition: ${Math.ceil(waitSec / 9)}`;
+            document.getElementById('queue-pos').textContent = `Ihre Position in der Warteschlange: ${Math.ceil(waitSec / 9)}`;
             if (waitSec <= 0) { clearInterval(qInt); nextStage(); }
           }, 1000);
         }
@@ -641,15 +677,15 @@
       // 10. Die 4 magnetisch verkoppelten Schieberegler
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           modalBody.innerHTML = `
-            <h3>Granulare Tracking-Kalibrierung</h3>
-            <p>Stellen Sie alle vier Regler auf exakt <strong>0%</strong>. (Hinweis: Regler beeinflussen sich gegenseitig.)</p>
+            <h3>Granulare Schnüffel-Kalibrierung</h3>
+            <p>Stellen Sie alle vier Regler auf exakt <strong>0%</strong>. (Hinweis: Unsere Regler sind quantenverschränkt und ärgern sich gegenseitig.)</p>
             <div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
-              <div><label>Profilbildung: <span id="v1">60</span>%</label><input type="range" id="r1" min="0" max="100" value="60" style="width:100%; accent-color:var(--mint-accent);"></div>
-              <div><label>Standort-Verkauf: <span id="v2">80</span>%</label><input type="range" id="r2" min="0" max="100" value="80" style="width:100%; accent-color:var(--mint-accent);"></div>
-              <div><label>KI-Stimmenanalyse: <span id="v3">40</span>%</label><input type="range" id="r3" min="0" max="100" value="40" style="width:100%; accent-color:var(--mint-accent);"></div>
-              <div><label>Schatten-Profil: <span id="v4">90</span>%</label><input type="range" id="r4" min="0" max="100" value="90" style="width:100%; accent-color:var(--mint-accent);"></div>
+              <div><label>Peinliche-Ads-Quote: <span id="v1">60</span>%</label><input type="range" id="r1" min="0" max="100" value="60" style="width:100%; accent-color:var(--mint-accent);"></div>
+              <div><label>Standort-Auktion: <span id="v2">80</span>%</label><input type="range" id="r2" min="0" max="100" value="80" style="width:100%; accent-color:var(--mint-accent);"></div>
+              <div><label>KI-Stimmenklonen: <span id="v3">40</span>%</label><input type="range" id="r3" min="0" max="100" value="40" style="width:100%; accent-color:var(--mint-accent);"></div>
+              <div><label>Aluhut-Telemetrie: <span id="v4">90</span>%</label><input type="range" id="r4" min="0" max="100" value="90" style="width:100%; accent-color:var(--mint-accent);"></div>
             </div>
           `;
           modalFooter.innerHTML = `<button class="btn btn-action" id="check-sliders">Einstellungen speichern</button>`;
@@ -668,19 +704,18 @@
           });
         }
       },
-
-      // 11. Das heimtückische Button-Tausch-Spiel (20 Runden)
+      // 11. Das heimtückische Button-Tausch-Spiel (15 Runden)
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           let step = 1;
           const total = 15;
 
           const renderStep = () => {
             const swap = Math.random() < 0.5;
             modalBody.innerHTML = `
-              <h3>Mehrfach-Verifizierung (${step}/${total})</h3>
-              <p>Klicken Sie 15-mal auf den grauen <strong>Ablehnen</strong>-Button. Achtung: Die Positionen wechseln zufällig!</p>
+              <h3>Sind Sie wirklich sicher? (${step}/${total})</h3>
+              <p>Klicken Sie 15-mal auf den grauen <strong>Ablehnen</strong>-Button. (Vorsicht: Die Buttons leiden unter Platzangst und tauschen ständig die Seiten!)</p>
             `;
             const rejectBtn = `<button class="btn btn-action" id="safe-btn">Weiter ohne Cookies</button>`;
             const acceptBtn = `<button class="btn btn-accept-all" onclick="failAttempt('Auf den gewechselten grünen Button reingefallen!')">Alles akzeptieren</button>`;
@@ -698,19 +733,19 @@
       // 12. Die verschachtelten Untermenüs (10 Ebenen tief)
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           let depth = 1;
           const maxDepth = 10;
 
           const renderSub = () => {
             modalBody.innerHTML = `
-              <h3>Kategorie-Hierarchie • Ebene ${depth} von ${maxDepth}</h3>
-              <p>Um das Basis-Tracking zu deaktivieren, öffnen Sie bitte die untergeordnete Datenschutzkategorie.</p>
+              <h3>Bürokratie-Labyrinth • Unterordner ${depth} von ${maxDepth}</h3>
+              <p>Ihr Widerspruch befindet sich in einem verschlossenen Aktenschrank im Keller. Öffnen Sie die nächste Unterebene:</p>
               <div style="padding:14px; background:#fff; border:1px solid var(--mint-border); border-radius:8px; margin-top:10px;">
-                <span class="tiny-link" id="deeper-link" style="font-size:0.85rem;">→ Unterkategorie ${depth + 1}: Erweiterte Telemetrie-Ausnahmen öffnen</span>
+                <span class="tiny-link" id="deeper-link" style="font-size:0.85rem;">→ Aktenordner ${depth + 1}: „Erweiterte Telemetrie-Ausnahmen (Unterschrift fehlt)“ öffnen</span>
               </div>
             `;
-            modalFooter.innerHTML = `<button class="btn btn-accept-all" onclick="failAttempt('Abkürzung über Zustimmung genommen!')">Alle Ebenen akzeptieren</button>`;
+            modalFooter.innerHTML = `<button class="btn btn-accept-all" onclick="failAttempt('Abkürzung über Zustimmung genommen!')">Alles akzeptieren</button>`;
 
             document.getElementById('deeper-link').addEventListener('click', () => {
               if (depth >= maxDepth) nextStage();
@@ -720,46 +755,45 @@
           renderSub();
         }
       },
-
       // 13. Der "Werbewert-Verlust"-Rechner (Kopfrechnen)
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           const a = Math.floor(17 + Math.random() * 25);
           const b = Math.floor(13 + Math.random() * 19);
           const c = Math.floor(40 + Math.random() * 50);
           const result = a * b + c;
 
           modalBody.innerHTML = `
-            <h3>Kompensations-Berechnung</h3>
-            <p>Berechnen Sie unseren exakten Werbeverlust in Cent, um Ihre Ablehnung zu validieren:</p>
+            <h3>Schadensersatz-Kalkulation</h3>
+            <p>Berechnen Sie exakt, wie viele Cent uns durch Ihre Sturheit entgehen, um fortzufahren:</p>
             <div style="background:var(--mint-badge); padding:14px; border-radius:8px; font-weight:700; text-align:center; font-size:1.1rem; margin:12px 0;">
               (${a} × ${b}) + ${c} = ?
             </div>
-            <input type="number" id="math-ans" placeholder="Ergebnis eingeben..." style="width:100%;">
+            <input type="number" id="math-ans" placeholder="Ergebnis hier eintippen..." style="width:100%;">
           `;
           modalFooter.innerHTML = `
-            <button class="btn btn-action" id="check-math">Berechnung prüfen</button>
-            <button class="btn btn-accept-all" onclick="failAttempt('Mathe übersprungen & Daten verkauft!')">Nicht rechnen (Alles akzeptieren)</button>
+            <button class="btn btn-action" id="check-math">Ergebnis prüfen</button>
+            <button class="btn btn-accept-all" onclick="failAttempt('Mathe übersprungen & Daten verkauft!')">Zu faul zum Rechnen (Alles akzeptieren)</button>
           `;
 
           document.getElementById('check-math').addEventListener('click', () => {
             if (Number(document.getElementById('math-ans').value) === result) nextStage();
-            else showToast("Falsches Ergebnis! Bitte genau nachrechnen.");
+            else showToast("Falsch gerechnet! Taschenrechner holen!");
           });
         }
       },
 
-      // 14. Die Invertierte Farbfalle (Grün heißt Ablehnen, Grau heißt Akzeptieren!)
+      // 14. Die Invertierte Farbfalle
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           modalBody.innerHTML = `
-            <h3>A/B-Design-Test (Inverted UI)</h3>
-            <p>Lesen Sie die Beschriftung der Buttons <strong>ganz genau</strong>, bevor Sie klicken!</p>
+            <h3>Psychologischer A/B-Farbtest</h3>
+            <p>Lesen Sie die Beschriftung der Buttons <strong>ganz genau</strong>! Wer blind nach Farben klickt, verliert.</p>
           `;
           modalFooter.innerHTML = `
-            <button class="btn btn-action" onclick="failAttempt('Du hast blind auf Grau geklickt, obwohl dort Akzeptieren stand!')">Alle Cookies akzeptieren</button>
+            <button class="btn btn-action" onclick="failAttempt('Ha! Blind auf Grau geklickt, obwohl dort Akzeptieren stand!')">Alle Cookies akzeptieren</button>
             <button class="btn btn-accept-all" id="green-reject">Alle Cookies ablehnen</button>
           `;
 
@@ -770,14 +804,14 @@
       // 15. Der 4-stellige Zahlenschloss-Code aus den Fußnoten
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           const code = String(Math.floor(1000 + Math.random() * 9000));
           modalBody.innerHTML = `
             <h3>Zwei-Faktor-Ablehnung</h3>
-            <p>Geben Sie den 4-stelligen Freischaltcode aus der Fußnote ein, um Tracking zu deaktivieren.</p>
+            <p>Geben Sie den geheimen Freischaltcode aus der Fußnote ein, um das Tracking zu deaktivieren.</p>
             <input type="text" id="pin-input" maxlength="4" placeholder="4-stelliger Code" style="width:100%; text-align:center; font-size:1.2rem; letter-spacing:6px;">
             <p style="font-size:0.68rem; color:#9db5aa; margin-top:24px;">
-              Hinweis gemäß § 12 Abs. 4 VerdantTrust-Richtlinie: Ihr persönlicher Einmal-Widerspruchscode lautet <strong>${code}</strong> und verfällt nach Sitzungsende.
+              Hinweis gemäß § 12 Abs. 4 VerdantTrust-Richtlinie: Ihr persönlicher Einmal-Widerspruchscode lautet <strong>${code}</strong> und verfällt bei schlechter Laune.
             </p>
           `;
           modalFooter.innerHTML = `
@@ -795,23 +829,23 @@
       // 16. Der 20-Sekunden-Maus-Stillhalte-Test
       {
         render() {
-          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length}`;
+          stepIndicator.textContent = `${state.currentStageIndex + 1}/${state.playlist.length + 1}`;
           let secLeft = 20;
           modalBody.innerHTML = `
-            <h3>Biometrische Ruhe-Prüfung</h3>
-            <p>Bewegen Sie Ihre Maus für <strong>20 Sekunden keinen einzigen Millimeter</strong>, um zu beweisen, dass Sie kein automatisiertes Klick-Skript sind.</p>
+            <h3>Zen-Meditation für Datenschutz-Rebellen</h3>
+            <p>Bewegen Sie Ihre Maus für <strong>20 Sekunden keinen einzigen Millimeter</strong>. Atmen Sie tief durch und denken Sie an unsere armen Werbepartner.</p>
             <div style="text-align:center; padding:24px; background:var(--mint-badge); border-radius:10px; margin-top:12px;">
               <div id="still-timer" style="font-size:2.2rem; font-weight:700; color:var(--mint-accent);">${secLeft}s</div>
               <p id="still-msg" style="font-size:0.82rem; color:var(--text-muted); margin:4px 0 0;">Hände weg von der Maus!</p>
             </div>
           `;
-          modalFooter.innerHTML = `<button class="btn btn-accept-all" onclick="failAttempt('Maus bewegt & zugestimmt!')">Prüfung abbrechen (Alles akzeptieren)</button>`;
+          modalFooter.innerHTML = `<button class="btn btn-accept-all" onclick="failAttempt('Maus bewegt & zugestimmt!')">Ungeduldig werden (Alles akzeptieren)</button>`;
 
           const onMove = () => {
             if (!document.getElementById('still-timer')) return;
             secLeft = 20;
             document.getElementById('still-timer').textContent = secLeft + 's';
-            document.getElementById('still-msg').textContent = "Mausbewegung erkannt! Timer auf 20s zurückgesetzt!";
+            document.getElementById('still-msg').textContent = "ZUCKUNG ERKANNT! Timer zurück auf 20s!";
           };
           window.addEventListener('mousemove', onMove);
 
@@ -832,10 +866,9 @@
         }
       }
     ];
-
-        function generateRandomGame() {
+    function generateRandomGame() {
       const shuffled = [...CHALLENGES].sort(() => Math.random() - 0.5);
-      state.playlist = shuffled.slice(0, 10); // 10 zufällige Szenarien pro Durchgang
+      state.playlist = shuffled.slice(0, 10);
       state.currentStageIndex = 0;
     }
 
@@ -843,41 +876,80 @@
       state.playlist[state.currentStageIndex].render();
     }
 
-    function renderFinalGate() {
-      stepIndicator.textContent = "FINALE";
+    function renderPrivacyPolicyFinale() {
+      stepIndicator.textContent = "FINALE: DATENSCHUTZERKLÄRUNG";
+      const dynamicPin = String(Math.floor(1000 + Math.random() * 9000));
+
       modalBody.innerHTML = `
-        <h3>Abschließende DSGVO-Abkühlphase</h3>
-        <p>Sie haben alle 10 Prüfungen bestanden! Um eine übereilte Ablehnung auszuschließen, schreibt unsere Richtlinie eine Gesamt-Mindestbedenkzeit von <strong>6 Minuten und 30 Sekunden</strong> vor.</p>
-        <div style="background:#ffffff; border:1px solid var(--mint-border); padding:18px; border-radius:12px; text-align:center; margin:16px 0;">
-          <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">Verbleibende Pflicht-Bedenkzeit:</p>
-          <div id="final-countdown" style="font-size:2.3rem; font-weight:700; color:var(--mint-accent); margin:8px 0;">Prüfe...</div>
+        <h3>📜 Verpflichtende Datenschutzerklärung & Abschluss-Verifizierung</h3>
+        <p>Fast geschafft! Lesen Sie unsere vollständige Datenschutzerklärung durch. Irgendwo im Fließtext ist Ihr individueller <strong>Bestätigungs-PIN</strong> getarnt, mit dem Sie das Banner endgültig schließen dürfen.</p>
+
+        <div class="privacy-scroll">
+          <h4>§ 1 Verantwortliche Stelle & Seelenverwandtschaft</h4>
+          Verantwortlich für die Erhebung, Veredelung und gelegentliche Versteigerung Ihrer digitalen Krümel ist die VerdantTrust™ Eco-Data-Harvesting Suite, vertreten durch den Vorstand für Subtile Manipulation. Wir behandeln Ihre Daten mit derselben Sorgfalt, mit der ein Waschbär eine Tüte Chips im Stadtpark durchsucht.
+
+          <h4>§ 2 Umfang der Datenerhebung (Alles außer Ihrem zweiten Vornamen)</h4>
+          Beim Besuch dieser Website erfassen wir automatisch: Ihre Bildschirmauflösung, die Neigung Ihres Kopfes vor dem Monitor, die Anzahl der Seufzer während dieses Cookie-Banners, Ihre bevorzugte Eissorte sowie den exakten Zeitpunkt, an dem Sie kurz davor waren, Ihren Browser wütend zu schließen.
+
+          <h4>§ 3 Weitergabe an 1.840 handverlesene Partner</h4>
+          Ihre Daten werden ausschließlich an Partner übermittelt, die versprochen haben, damit keinen Unfug zu treiben (z. B. die <em>Kühlschrank-Spionage UG</em>, das <em>Sockenverlust-Syndikat AG</em> sowie drei ältere Herren in einem Keller in Bielefeld). Eine Übermittlung an Außerirdische erfolgt nur bei ausdrücklicher Zustimmung oder an Dienstagen.
+
+          <h4>§ 4 Speicherdauer & Verfallsdatum</h4>
+          Wir speichern Ihre Präferenzen für exakt 400 Jahre oder bis zur Erfindung der Zeitmaschine – je nachdem, was früher eintritt. Sollten Sie danach noch Interesse an personalisierter Werbung für Anti-Falten-Cremes haben, verlängert sich das Abonnement automatisch.
+
+          <h4>§ 5 Ihre Rechte als betroffene Person (Widerspruchs-PIN)</h4>
+          Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung und spontane Verzweiflung. Um Ihren Widerspruch gegen sämtliche nicht-essenziellen Tracking-Maßnahmen rechtskräftig abzuschließen, tragen Sie bitte den vierstelligen Validierungscode <strong>${dynamicPin}</strong> in das untenstehende Verifizierungsfeld ein, sofern die gesetzliche Bedenkzeit abgelaufen ist.
+
+          <h4>§ 6 Haftungsausschluss für Ohrwürmer</h4>
+          VerdantTrust™ haftet nicht für spontane Wutausbrüche, abgenutzte Maustasten oder das nagende Gefühl, in den letzten sechs Minuten etwas Sinnvolleres hätte tun können.
         </div>
-        <p style="font-size:0.78rem; color:var(--text-muted);">Warnung: Ein Klick auf den grünen Button setzt Ihren gesamten Fortschritt sofort auf Null zurück.</p>
+
+        <div style="display:flex; gap:10px; align-items:center; margin-top:12px;">
+          <input type="text" id="final-pin-input" maxlength="4" placeholder="4-stelliger PIN aus Text" style="flex:1; text-align:center; font-size:1.1rem; letter-spacing:4px;">
+          <span id="cooldown-badge" style="font-size:0.82rem; color:var(--text-muted); background:#fff; padding:10px 14px; border-radius:8px; border:1px solid var(--mint-border); font-variant-numeric:tabular-nums;">
+            Bedenkzeit: prüfe...
+          </span>
+        </div>
       `;
 
       modalFooter.innerHTML = `
-        <button class="btn btn-action" id="finish-btn" disabled>Warte auf Ablauf...</button>
-        <button class="btn btn-accept-all" onclick="failAttempt('Auf der Zielgeraden alles weggeworfen!')">Wartezeit überspringen (Alles akzeptieren)</button>
+        <button class="btn btn-action" id="final-submit-btn">PIN prüfen & Banner schließen</button>
+        <button class="btn btn-accept-all" onclick="failAttempt('Auf den allerletzten Metern doch noch eingeknickt!')">Ach egal, alles akzeptieren!</button>
       `;
 
-      const finishBtn = document.getElementById('finish-btn');
-      const cdEl = document.getElementById('final-countdown');
-
+      const cdBadge = document.getElementById('cooldown-badge');
       const gateTimer = setInterval(() => {
+        if (!document.getElementById('cooldown-badge')) { clearInterval(gateTimer); return; }
         const remaining = Math.max(0, state.minRequiredSeconds - state.elapsedSeconds);
         if (remaining > 0) {
           const m = String(Math.floor(remaining / 60)).padStart(2, '0');
           const s = String(remaining % 60).padStart(2, '0');
-          cdEl.textContent = `${m}:${s}`;
+          cdBadge.textContent = `Pflicht-Wartezeit: ${m}:${s}`;
         } else {
-          clearInterval(gateTimer);
-          cdEl.textContent = "00:00 – ABGESCHLOSSEN";
-          finishBtn.disabled = false;
-          finishBtn.textContent = "Ohne Tracking fortfahren";
+          cdBadge.textContent = "Wartezeit erfüllt ✓";
+          cdBadge.style.color = "var(--mint-accent)";
+          cdBadge.style.fontWeight = "700";
         }
       }, 500);
 
-      finishBtn.addEventListener('click', () => {
+      document.getElementById('final-submit-btn').addEventListener('click', () => {
+        const entered = document.getElementById('final-pin-input').value.trim();
+        const isMasterPin = entered === "5556";
+        const isDynamicPin = entered === dynamicPin;
+        const timeDone = state.elapsedSeconds >= state.minRequiredSeconds;
+
+        if (!isMasterPin && !isDynamicPin) {
+          showToast("Falscher PIN! Lies die Datenschutzerklärung aufmerksam durch.");
+          return;
+        }
+
+        if (!isMasterPin && !timeDone) {
+          const rem = state.minRequiredSeconds - state.elapsedSeconds;
+          showToast(`PIN korrekt, aber unsere Anwälte verlangen noch ${rem} Sek. Bedenkzeit!`);
+          return;
+        }
+
+        clearInterval(gateTimer);
         document.getElementById('overlay').style.display = 'none';
         document.getElementById('article-content').classList.add('unlocked');
         document.body.style.overflow = 'auto';
@@ -885,7 +957,7 @@
         const mins = Math.floor(state.elapsedSeconds / 60);
         const secs = state.elapsedSeconds % 60;
         document.getElementById('final-time').textContent = `${mins} Min. ${secs} Sek. (Fehltritte: ${state.attemptsFailed})`;
-        document.getElementById('win-code').textContent = `VERDANT-SURVIVOR-${Math.floor(10000 + Math.random() * 90000)}`;
+        document.getElementById('win-code').textContent = `VERDANT-LEGEND-${Math.floor(10000 + Math.random() * 90000)}`;
       });
     }
 
@@ -893,10 +965,10 @@
       generateRandomGame();
       stepIndicator.textContent = "Start";
       modalBody.innerHTML = `
-        <p>Wir und unsere <strong>1.840 nachhaltig zertifizierten Partner</strong> verwenden Cookies und ähnliche Technologien, um Inhalte zu personalisieren, Zugriffe zu analysieren und Ihnen ein CO₂-neutrales Werbeerlebnis zu bieten.</p>
-        <p>Mit einem Klick auf <strong>„Alle akzeptieren“</strong> stimmen Sie der Verarbeitung Ihrer Daten durch alle Partner zu.</p>
+        <p>Wir und unsere <strong>1.840 neugierigen Werbepartner</strong> verwenden Cookies, Super-Cookies, Pixel-Tags und Gedankenlese-Algorithmen, um Ihr Einkaufserlebnis nachhaltig zu monetarisieren.</p>
+        <p>Klicken Sie auf <strong>„Alle akzeptieren“</strong>, um uns sofort vollen Zugriff auf Ihr digitales Leben zu schenken.</p>
         <p style="font-size:0.74rem; color:var(--text-muted); margin-top:24px;">
-          Weitere Informationen finden Sie in unserer Datenschutzerklärung. Alternativ können Sie hier Ihre <span class="tiny-link" id="start-optout">Präferenzen individuell konfigurieren</span>.
+          Sollten Sie extrem viel Freizeit und starke Nerven besitzen, können Sie hier Ihre <span class="tiny-link" id="start-optout">Präferenzen individuell konfigurieren</span>.
         </p>
       `;
       modalFooter.innerHTML = `
@@ -904,7 +976,7 @@
       `;
 
       document.getElementById('start-optout').addEventListener('click', () => {
-        showToast("Individuelle Konfiguration geöffnet...");
+        showToast("Privatsphäre-Hindernisparcours gestartet...");
         renderCurrentStage();
       });
     }
